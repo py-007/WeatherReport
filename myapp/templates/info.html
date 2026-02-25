@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>Today's wheather Forecast</h1>
+        <form action="" method="post">
+            {% csrf_token %}
+            <input type="text" placeholder="Enter the city" name="city">
+            <br>
+            <button>Submit</button>
+        </form>
+    </center>
+<hr>
+{% if data %}
+<li><h3>City Name-{{data.name}},{{data.sys.country}}</h3></li>
+<li><h3>Weather-{{data.weather.0.description}}</h3></li>
+
+<li><h4>Temprature - {{data.main.temp}}</h4></li>
+<li><h4>Feels like - {{data.main.feels_like}}</h4></li>
+<li><h4>Min Temprature - {{data.main.temp_min}}</h4></li>
+<li><h4>Max Temprature - {{data.main.temp_max}}</h4></li>
+<li><h4>Pressure - {{data.main.pressure}}</h4></li>
+<li><h4>Humidity - {{data.main.pressure}}</h4></li>
+<li><h4>Visibility - {{data.visibility}}</h4></li>
+<li><h4>Wind Speed - {{data.wind.speed}}</h4></li>
+{% endif %}
+</body>
+</html>
